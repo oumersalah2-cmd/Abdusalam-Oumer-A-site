@@ -52,7 +52,7 @@ const LIVE_PROJECTS = [
     description:
       "Production-grade educational tutor marketplace monorepo connecting students with qualified instructors. Features role-based JWT authentication, instructor curriculum vetting, verified booking schedules, and automated session coordination.",
     stack: ["React 19", "Node.js", "Express", "MongoDB Atlas", "Vercel"],
-    demoUrl: "https://lamif-platfor.me/",
+    demoUrl: "https://www.httpslamif-platfor.me/",
     demoLabel: "Visit Live Platform ↗",
     githubUrl: null,
     githubLabel: null,
