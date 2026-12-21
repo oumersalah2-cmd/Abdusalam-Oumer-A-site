@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1d4c36"/><text x="32" y="41" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#fff">AO<tspan fill="#a6dfb9">.</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>AO</title>
+  <rect width="64" height="64" rx="15" fill="#101427"/>
+  <path d="M7 48 19 16h2l11 32M12 37h15" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="45" cy="32" rx="11" ry="15" fill="none" stroke="#b5adff" stroke-width="5"/>
+</svg>

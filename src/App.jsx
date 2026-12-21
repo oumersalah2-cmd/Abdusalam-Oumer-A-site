@@ -54,6 +54,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b0e16' : '#f7f6f2'
     try { localStorage.setItem('portfolio-theme', theme) } catch { /* storage may be disabled */ }
   }, [theme])
 
@@ -75,7 +76,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="wordmark" href="#top" aria-label="Abdusalam Oumer Aman, home"><img className="avatar" src="/profile.jpg" alt="" width="44" height="44" /><span className="wordmark-name">Abdusalam Oumer</span></a>
+          <a className="wordmark" href="#top" aria-label="Abdusalam Oumer A, home"><img className="avatar" src="/profile.jpg" alt="" width="44" height="44" /><span className="wordmark-name">Abdusalam Oumer A</span></a>
           <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation" id="main-nav">
             {nav.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
           </nav>
@@ -90,11 +91,11 @@ export default function App() {
         <section id="top" className="hero" aria-labelledby="hero-heading">
           <div className="hero-copy">
             <p className="eyebrow"><span className="status-dot" /> Addis Ababa, Ethiopia</p>
-            <h1 id="hero-heading">Abdusalam<br />Oumer Aman<span className="accent">.</span></h1>
+            <h1 id="hero-heading">Abdusalam<br />Oumer A<span className="accent">.</span></h1>
             <p className="hero-role">Full-Stack &amp; AI Engineer</p>
           </div>
           <div className="hero-intro">
-            <p className="hero-description">I build web and mobile tools for farmers and students in Ethiopia, from crop diagnosis in local languages to online tutoring.</p>
+            <p className="hero-description">I build AI tools for Ethiopian farmers and learning platforms for students. My work spans mobile interfaces, backend systems and computer vision.</p>
             <div className="hero-actions"><a className="button primary" href="#projects">View work <span aria-hidden="true">↓</span></a><a className="button secondary" href="/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
             <div className="social-links"><ExternalLink href={profile.github}>GitHub</ExternalLink><ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink><a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -125,7 +126,7 @@ export default function App() {
         </section>
 
         <section id="about" className="section about-section">
-          <div className="about-intro"><p className="eyebrow">About me</p><h2>Engineering with purpose<span className="accent">.</span></h2><p>I'm a software engineering student at Addis Ababa University and the founder of Gebere 360. I enjoy turning complex problems into practical products, from AI that helps farmers to platforms that expand access to education.</p><p>My focus is full-stack development and AI engineering, backed by a commitment to Python, data structures, algorithms, secure architecture and continuous learning.</p></div>
+          <div className="about-intro"><p className="eyebrow">About me</p><h2>Engineering with purpose<span className="accent">.</span></h2><p>I founded Gebere 360 to help farmers identify crop diseases. With Gebere Vision AI, a farmer can send a photo on Telegram and get guidance in their own language.</p><p>I study software engineering at Addis Ababa University and build web and mobile apps with Python, TypeScript and Flutter.</p></div>
           <div className="skills-grid">{skills.map(skill => <article className="skill-card" key={skill.name}><h3>{skill.name}</h3><p>{skill.description}</p><ul className="tags">{skill.items.map(item => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
 
@@ -137,7 +138,7 @@ export default function App() {
 
         <section id="contact" className="section contact-section"><div><p className="eyebrow">Get in touch</p><h2>Let's build something<br />meaningful<span className="accent">.</span></h2><p>Open to conversations about engineering roles, freelance projects, AI products and collaborations.</p><a className="button primary" href={`mailto:${profile.email}`}>Send an email <span aria-hidden="true">↗</span></a></div><div className="contact-links"><div className="email-row"><a href={`mailto:${profile.email}`}>{profile.email}</a><button type="button" onClick={copyEmail}>Copy</button></div><p className="copy-status" role="status">{copyStatus}</p><ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink><ExternalLink href={profile.github}>GitHub</ExternalLink><ExternalLink href={profile.upwork}>Upwork</ExternalLink><ExternalLink href={profile.twitter}>X / Twitter</ExternalLink><ExternalLink href={profile.telegram}>Telegram</ExternalLink></div></section>
       </main>
-      <footer className="container footer"><span>© {new Date().getFullYear()} Abdusalam Oumer Aman</span><a href="#top">Back to top ↑</a></footer>
+      <footer className="container footer"><span>© {new Date().getFullYear()} Abdusalam Oumer A</span><a href="#top">Back to top ↑</a></footer>
     </>
   )
 }

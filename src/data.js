@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Abdusalam Oumer Aman',
+  name: 'Abdusalam Oumer A',
   email: 'oumersalah2@gmail.com',
   phone: '+251934978247',
   github: 'https://github.com/oumersalah2-cmd',
