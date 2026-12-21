@@ -92,12 +92,11 @@ export default function App() {
             <p className="eyebrow"><span className="status-dot" /> Addis Ababa, Ethiopia</p>
             <h1 id="hero-heading">Abdusalam<br />Oumer Aman<span className="accent">.</span></h1>
             <p className="hero-role">Full-Stack &amp; AI Engineer</p>
+          </div>
+          <div className="hero-intro">
             <p className="hero-description">I build web and mobile tools for farmers and students in Ethiopia, from crop diagnosis in local languages to online tutoring.</p>
             <div className="hero-actions"><a className="button primary" href="#projects">View work <span aria-hidden="true">↓</span></a><a className="button secondary" href="/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
             <div className="social-links"><ExternalLink href={profile.github}>GitHub</ExternalLink><ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink><a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a></div>
-          </div>
-          <div className="portrait-panel">
-            <div className="portrait-frame"><img src="/profile.jpg" alt="Portrait of Abdusalam Oumer Aman" width="240" height="240" fetchPriority="high" /></div>
           </div>
         </section>
         <section id="projects" className="section">
