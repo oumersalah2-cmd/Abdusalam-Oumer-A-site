@@ -75,7 +75,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
-          <a className="wordmark" href="#top" aria-label="Abdusalam Oumer Aman, home"><span className="monogram">AO<span>.</span></span><span className="wordmark-name">Abdusalam Oumer</span></a>
+          <a className="wordmark" href="#top" aria-label="Abdusalam Oumer Aman, home"><img className="avatar" src="/profile.jpg" alt="" width="44" height="44" /><span className="wordmark-name">Abdusalam Oumer</span></a>
           <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation" id="main-nav">
             {nav.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
           </nav>
