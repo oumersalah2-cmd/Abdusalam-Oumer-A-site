@@ -10,20 +10,27 @@ function ExternalLink({ href, children, className = '' }) {
 }
 
 function ProjectCard({ project }) {
+  const [primary, ...more] = project.links
   return (
-    <article className={`project-card ${project.featured ? 'featured' : ''}`}>
-      {project.featured && <div className={`project-art ${project.theme}`} aria-hidden="true">
-        <div className="art-pattern" />
-        <div className="art-mark">{project.mark}<span>.</span></div>
-        <span className="art-name">{project.name}</span>
-      </div>}
-      <div className="project-body">
-        <p className="project-category">{project.category}</p>
+    <article className={project.featured ? 'showcase' : 'work-row'}>
+      {project.featured && (
+        <div className={'cover ' + project.theme} aria-hidden="true">
+          <i /><i /><i /><i />
+        </div>
+      )}
+      <div className="work-info">
+        <p className="discipline">{project.category}</p>
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
-        {project.details && <p className="project-details">{project.details}</p>}
-        <ul className="tags" aria-label="Technologies">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
-        {project.links.length > 0 && <div className="project-links">{project.links.map(link => <ExternalLink key={link.url} href={link.url}>{link.label}</ExternalLink>)}</div>}
+        <div className="work-links">
+          {primary && <ExternalLink href={primary.url}>{primary.label}</ExternalLink>}
+          <details>
+            <summary>Details</summary>
+            {project.details && <p>{project.details}</p>}
+            <ul className="tags">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
+            {more.map(link => <ExternalLink key={link.url} href={link.url}>{link.label}</ExternalLink>)}
+          </details>
+        </div>
       </div>
     </article>
   )
@@ -40,6 +47,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light' } catch { return 'light' }
   })
+  const [expanded, setExpanded] = useState(false)
   const [filter, setFilter] = useState('All')
   const [menuOpen, setMenuOpen] = useState(false)
   const [copyStatus, setCopyStatus] = useState('')
@@ -84,22 +92,37 @@ export default function App() {
             <p className="eyebrow"><span className="status-dot" /> Addis Ababa, Ethiopia</p>
             <h1 id="hero-heading">Abdusalam<br />Oumer Aman<span className="accent">.</span></h1>
             <p className="hero-role">Full-Stack &amp; AI Engineer</p>
-            <p className="hero-description">I build intelligent web and mobile applications, with a focus on reliable software, applied AI and technology that solves real problems for my community.</p>
-            <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a className="button secondary" href="/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
+            <p className="hero-description">I build web and mobile tools for farmers and students in Ethiopia, from crop diagnosis in local languages to online tutoring.</p>
+            <div className="hero-actions"><a className="button primary" href="#projects">View work <span aria-hidden="true">↓</span></a><a className="button secondary" href="/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
             <div className="social-links"><ExternalLink href={profile.github}>GitHub</ExternalLink><ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink><a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a></div>
           </div>
           <div className="portrait-panel">
             <div className="portrait-frame"><img src="/profile.jpg" alt="Portrait of Abdusalam Oumer Aman" width="240" height="240" fetchPriority="high" /></div>
-            <div className="portrait-caption"><span>Founder, Gebere 360</span><span>Software Engineering · AAU</span></div>
           </div>
         </section>
-        <div className="credibility" aria-label="Professional highlights"><div><strong>Gebere 360</strong><span>Founder &amp; applied AI</span></div><div><strong>MIT Open Learning</strong><span>Universal AI Program</span></div><div><strong>INSA</strong><span>Cyber Talent Camp</span></div><div><strong>AAU</strong><span>Software Engineering</span></div></div>
-
         <section id="projects" className="section">
-          <div className="section-heading"><div><p className="eyebrow">Portfolio</p><h2>Selected work<span className="accent">.</span></h2></div><p>Projects across AI, web engineering and software systems.</p></div>
-          <div className="filters" role="group" aria-label="Filter projects">{filters.map(item => <button type="button" key={item} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item === 'All' ? 'All projects' : item}</button>)}</div>
-          <div className="project-grid">{shown.map(project => <ProjectCard key={project.name} project={project} />)}</div>
-          <div className="section-end"><ExternalLink className="inline-link" href={profile.github}>More projects on GitHub</ExternalLink></div>
+          <div className="section-heading">
+            <h2>Selected work<span className="accent">.</span></h2>
+            <div className="filters" role="group" aria-label="Filter projects">
+              {filters.map(item => (
+                <button type="button" key={item} aria-pressed={filter === item}
+                  onClick={() => { setFilter(item); setExpanded(false) }}>{item}</button>
+              ))}
+            </div>
+          </div>
+          <div className="work-list" id="work-list">
+            {shown.filter(project => filter !== 'All' || expanded || project.featured)
+              .map(project => <ProjectCard key={project.name} project={project} />)}
+          </div>
+          <div className="work-footer">
+            {filter === 'All' && (
+              <button type="button" aria-expanded={expanded} aria-controls="work-list"
+                onClick={() => setExpanded(!expanded)}>
+                {expanded ? '− Show fewer projects' : '+ View all ' + projects.length + ' projects'}
+              </button>
+            )}
+            <ExternalLink className="inline-link" href={profile.github}>GitHub</ExternalLink>
+          </div>
         </section>
 
         <section id="about" className="section about-section">

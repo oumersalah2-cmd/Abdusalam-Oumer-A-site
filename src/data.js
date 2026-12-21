@@ -12,14 +12,14 @@ export const profile = {
 export const projects = [
   {
     name: 'Gebere 360', mark: 'G', theme: 'agri', category: 'AI · Agriculture', type: 'AI', featured: true,
-    summary: 'Making agricultural knowledge more accessible to Ethiopian farmers through AI-powered crop diagnosis and multilingual support.',
+    summary: 'Farmers send a crop photo and get guidance in their own language.',
     details: 'Includes Gebere Vision AI, a Telegram bot for image-based crop diagnosis, with a human-in-the-loop verification workflow.',
     stack: ['AI vision', 'Node.js', 'Supabase', 'Telegram'],
     links: [{ label: 'Live platform', url: 'https://gebere-360.vercel.app/' }, { label: 'Telegram bot', url: 'https://t.me/gebere_vision_bot' }, { label: 'Source', url: 'https://github.com/oumersalah2-cmd/gebere-360' }],
   },
   {
     name: 'LAMIF', mark: 'L', theme: 'education', category: 'Full-stack · Education', type: 'Web', featured: true,
-    summary: 'A digital tutoring platform connecting students with instructors and simplifying onboarding, booking and session coordination.',
+    summary: 'Students find a qualified tutor and book lessons around their schedule.',
     details: 'Role-based authentication, instructor review, scheduling and a responsive web experience.',
     stack: ['React', 'Node.js', 'Express', 'MongoDB'],
     links: [{ label: 'Live platform', url: 'https://www.httpslamif-platfor.me/' }],
