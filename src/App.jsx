@@ -95,7 +95,7 @@ export default function App() {
             <p className="hero-role">Full-Stack &amp; AI Engineer</p>
           </div>
           <div className="hero-intro">
-            <p className="hero-description">I build AI tools for Ethiopian farmers and learning platforms for students. My work spans mobile interfaces, backend systems and computer vision.</p>
+            <p className="hero-description">I build web and mobile applications that put AI to practical use. I’m especially interested in Python and how the right data structures and algorithms help software stay fast as it grows.</p>
             <div className="hero-actions"><a className="button primary" href="#projects">View work <span aria-hidden="true">↓</span></a><a className="button secondary" href="/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
             <div className="social-links"><ExternalLink href={profile.github}>GitHub</ExternalLink><ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink><a href={`mailto:${profile.email}`}>Email <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -126,7 +126,9 @@ export default function App() {
         </section>
 
         <section id="about" className="section about-section">
-          <div className="about-intro"><p className="eyebrow">About me</p><h2>Engineering with purpose<span className="accent">.</span></h2><p>I founded Gebere 360 to help farmers identify crop diseases. With Gebere Vision AI, a farmer can send a photo on Telegram and get guidance in their own language.</p><p>I study software engineering at Addis Ababa University and build web and mobile apps with Python, TypeScript and Flutter.</p></div>
+          <div className="about-intro"><p className="eyebrow">About me</p><h2>Engineering with purpose<span className="accent">.</span></h2><p>I study software engineering at Addis Ababa University. I enjoy working with teams to make complex technology simple to use.</p>
+            <p>I founded Gebere 360 so farmers could get crop guidance in their own language by sending a photo through Telegram.</p>
+            <p>Competitive programming has taught me to question assumptions, compare solutions and test the edge cases that make software more reliable.</p></div>
           <div className="skills-grid">{skills.map(skill => <article className="skill-card" key={skill.name}><h3>{skill.name}</h3><p>{skill.description}</p><ul className="tags">{skill.items.map(item => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
 
